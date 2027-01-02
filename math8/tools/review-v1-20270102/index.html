@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>八上数学·错因标签与复习打卡本</title>
+<style>
+*{box-sizing:border-box}
+html{font-size:22px}
+body{margin:0;font-family:"PingFang SC","Microsoft YaHei","WenQuanYi Micro Hei",sans-serif;background:#f4f6fb;color:#1c2333;line-height:1.55}
+body.dark{background:#141a26;color:#e6ebf5}
+header{background:#27407a;color:#fff;padding:.6rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.5rem}
+header h1{font-size:1.15rem;margin:0;flex:1 1 auto}
+button,select,input,textarea{font:inherit}
+.btn{background:#fff;color:#27407a;border:2px solid #27407a;border-radius:.5rem;padding:.25rem .7rem;cursor:pointer;min-height:44px;touch-action:manipulation}
+header .btn{border-color:#fff}
+.btn.pri{background:#27407a;color:#fff}
+.btn.red{color:#b3261e;border-color:#b3261e}
+nav{display:flex;flex-wrap:wrap;gap:.3rem;padding:.5rem 1rem;background:#dfe6f6}
+nav .btn{border-width:1px}
+nav .btn.on{background:#27407a;color:#fff}
+main{padding:.8rem 1rem;max-width:1200px;margin:0 auto}
+.card{background:#fff;border:1px solid #ccd5ea;border-radius:.7rem;padding:.7rem .9rem;margin:.6rem 0}
+body.dark .card{background:#1e2738;border-color:#34415c}
+h2{font-size:1.1rem;margin:.2rem 0 .5rem;color:#27407a}
+body.dark h2{color:#9fc0ff}
+.tag{display:inline-block;border:2px solid #27407a;border-radius:1rem;padding:0 .6rem;margin:.15rem;cursor:pointer;background:#fff;color:#27407a;font-size:.85rem;min-height:38px;line-height:34px;user-select:none}
+.tag.on{background:#27407a;color:#fff}
+.tag.s{cursor:default;min-height:0;line-height:1.4;font-size:.75rem;padding:0 .45rem}
+.cA{border-color:#c0392b;color:#c0392b}.cA.on{background:#c0392b;color:#fff}
+.cB{border-color:#1a7f4b;color:#1a7f4b}.cB.on{background:#1a7f4b;color:#fff}
+.cC{border-color:#b9770e;color:#b9770e}.cC.on{background:#b9770e;color:#fff}
+.cD{border-color:#6c3fb5;color:#6c3fb5}.cD.on{background:#6c3fb5;color:#fff}
+label{display:block;margin:.4rem 0 .1rem;font-weight:bold}
+input[type=text],input[type=date],select,textarea{width:100%;padding:.3rem .5rem;border:2px solid #9fb0d6;border-radius:.4rem;background:#fff;color:#111;min-height:44px}
+textarea{min-height:4.5rem}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #9fb0d6;padding:.25rem .4rem;text-align:left;vertical-align:top;font-size:.85rem}
+th{background:#e8eefb;color:#1c2333}
+.due{border-left:8px solid #c0392b}
+.ok{border-left:8px solid #1a7f4b}
+.chk{display:inline-block;min-width:92px;text-align:center;margin:.15rem;padding:.15rem .4rem;border-radius:.4rem;border:2px solid #27407a;cursor:pointer;min-height:40px;background:#fff;color:#27407a;font-size:.8rem}
+.chk.done{background:#1a7f4b;border-color:#1a7f4b;color:#fff}
+.chk.late{border-color:#c0392b;color:#c0392b;font-weight:bold}
+.chk.wait{border-style:dashed;color:#667}
+.mut{color:#667;font-size:.8rem}
+body.dark .mut{color:#9aa6c0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+@media(max-width:700px){html{font-size:18px}.grid2{grid-template-columns:1fr}table{font-size:.8rem}}
+.sec{display:none}.sec.on{display:block}
+.bar{display:inline-block;height:1rem;background:#27407a;vertical-align:middle;border-radius:3px}
+#sheets{display:none}
+.pg{page-break-after:always;padding:0}
+.pg h3{margin:0 0 4mm;font-size:15pt}
+.pg table td{height:9mm}
+.pg p,.pg li{font-size:10pt;margin:1mm 0}
+@media print{
+ @page{size:A4;margin:10mm}
+ html{font-size:16px}
+ .pg th,.pg td{font-size:10.5pt;border-color:#555}
+ .pg p{font-size:11pt}
+ #sheets .pg:first-child td,#sheets .pg:first-child th{height:auto;font-size:9.5pt;padding:1mm 1.5mm}
+ body{background:#fff;color:#000}
+ header,nav,.noprint{display:none!important}
+ .sec{display:none!important}
+ body.ps #sheets{display:block}
+ body.pm #mine{display:block!important}
+ body.ps .sec,body.pm #sheets{display:none!important}
+ body.pm .sec{display:none!important}
+ body.pm #mine{display:block!important}
+ main{max-width:none;padding:0}
+ th{background:#eee!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .tag.s{border:1px solid #444!important;color:#000!important;background:#fff!important}
+}
+</style></head><body>
+<header><h1>八上数学 · 错因标签与 1/3/7/14 复习打卡本</h1>
+<button class="btn" id="bDark">护眼/深色</button>
+<button class="btn" id="bA-">A-</button><button class="btn" id="bA+">A+</button>
+<button class="btn" id="bFs">全屏</button></header>
+<nav id="nav"></nav>
+<main>
+<section class="sec on" id="s-today"></section>
+<section class="sec" id="s-add"></section>
+<section class="sec" id="s-all"></section>
+<section class="sec" id="s-stat"></section>
+<section class="sec" id="s-guide"></section>
+<section class="sec" id="s-print"></section>
+<section id="mine" style="display:none"></section>
+<div id="sheets"></div>
+</main>
+<script>
+var CATS=[{id:'A',n:'A 读不懂题'},{id:'B',n:'B 想不到方法'},{id:'C',n:'C 算错'},{id:'D',n:'D 写不规范'}];
+var TAGS=[
+{id:'A1',n:'漏看/错读条件',e:'漏掉“整数”“非负”“不超过”“至少”“锐角”“等腰”等限定词；把“不大于”当成“小于”。',f:'读题时用笔圈限定词；读完用自己的话复述题目。'},
+{id:'A2',n:'图文不对应',e:'没把条件标在图上；看不出相等的边/角、平行、垂直；图形太复杂看不出基本图形。',f:'条件逐条在图上做记号（相等线段画同样的短杠）；把复杂图拆成基本图形单独画出。'},
+{id:'A3',n:'术语/符号不清',e:'分不清命题、逆命题、逆定理、反例；不会把文字语言翻成符号语言。',f:'回知识库查定义，自己造一个例子；文字↔符号来回翻译练习。'},
+{id:'B1',n:'不会识别模型',e:'看不出全等三角形、等腰三角形、直角三角形（勾股）、角平分线、垂直平分线等模型。',f:'查“模型卡”的识别信号；做题前先问：图里有什么基本图形？'},
+{id:'B2',n:'辅助线想不到',e:'不知道倍长中线、截长补短、作垂线、构造全等、折叠后连线等。',f:'按“看到中线/看到角平分线/看到线段和差”的信号表试一试；先写出想证什么，再反推缺什么。'},
+{id:'B3',n:'不会分类讨论',e:'等腰三角形腰与底不分；直角顶点不分；动点位置不分；漏了某种情形。',f:'先问：哪个量不确定？列出所有可能，再逐个检验是否成立。'},
+{id:'B4',n:'概念/定理混淆',e:'判定与性质混；SSA当判定；勾股定理与逆定理混；垂直平分线与角平分线性质混。',f:'对比表：条件→结论 各写一遍；用反例检验“不成立”的说法。'},
+{id:'B5',n:'不会列式建模',e:'文字题不会设未知数、列不出方程或不等式；函数题读不出图象信息。',f:'先找“等量/不等关系”的关键句，再设元；用实际数据代入检验。'},
+{id:'C1',n:'符号/移项错',e:'移项忘变号、去分母漏乘、括号前负号处理错。',f:'每一步把变形依据写在旁边；做完代回检验。'},
+{id:'C2',n:'乘除负数忘变号',e:'不等式两边乘（或除以）负数，不等号方向没变；含参数时忘讨论符号。',f:'解不等式最后一步专门检查“系数是否为负”；用一个数代入验证方向。'},
+{id:'C3',n:'化简/计算错',e:'通分、合并同类项、平方、开方、二次根式化简出错；勾股定理漏开方。',f:'慢写、分步写；平方数背熟；算完估算一下是否合理。'},
+{id:'C4',n:'抄错/看错数据',e:'抄错数字；读错图中坐标或网格；单位没统一。',f:'抄数后对一遍原题；读图时标出格点坐标。'},
+{id:'C5',n:'漏解/多解',e:'整数解的端点取舍错；是否取等号；分类后漏一种；增根/不合题意的解没舍去。',f:'画数轴标空心/实心点；最后对照题目条件逐个检验所有解。'},
+{id:'D1',n:'缺依据/缺关键步',e:'推理没写“∵…∴…”或理由；直接写结论；省略关键中间步骤。',f:'每一步都写“因为（已知/已证）→所以（定理）”，理由写成教材用语。'},
+{id:'D2',n:'对应关系写错',e:'全等三角形顶点没按对应顺序写；对应边对应角写错。',f:'先在图上标出对应的边角，再按对应顶点顺序写 △ABC≌△DEF。'},
+{id:'D3',n:'条件不足就下结论',e:'用了不成立的判定（如SSA、两边+非夹角）；“显然”“看图可知”代替证明。',f:'用判定前先数条件：SSS/SAS/ASA/AAS/HL 各需要哪几个？缺哪个先证哪个。'},
+{id:'D4',n:'书写/答题格式',e:'漏写答语和单位；作图没保留痕迹；解集不写成不等式形式；字迹导致看错。',f:'交卷前按清单自检：答语、单位、作图痕迹、解集写法。'}
+];
+var CH=[
+['第1章 三角形',['1.1 认识三角形','1.2 定义与命题','1.3 证明','1.4 全等三角形','1.5 三角形全等的判定','1.6 线段垂直平分线的性质','1.7 角平分线的性质']],
+['第2章 特殊三角形',['2.1 图形的轴对称','2.2 等腰三角形','2.3 等腰三角形的性质定理','2.4 等腰三角形的判定定理','2.5 逆命题和逆定理','2.6 直角三角形','2.7 探索勾股定理','2.8 直角三角形全等的判定']],
+['第3章 一元一次不等式',['3.1 认识不等式','3.2 不等式的基本性质','3.3 一元一次不等式及其解法','3.4 一元一次不等式的应用','3.5 一元一次不等式组']],
+['第4章 图形与坐标',['4.1 平面直角坐标系','4.2 用方向和距离确定物体的位置','4.3 坐标平面内图形的轴对称和平移']],
+['第5章 一次函数',['5.1 常量与变量','5.2 认识函数','5.3 一次函数的意义','5.4 一次函数的图象与性质','5.5 一次函数的简单应用']]
+];
+
+var LS='math8_errbook_v1';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function pad(n){return n<10?'0'+n:''+n;}
+function fmt(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());}
+function parse(s){var a=s.split('-');return new Date(+a[0],+a[1]-1,+a[2],12,0,0);}
+function addDays(s,n){var d=parse(s);d.setDate(d.getDate()+n);return fmt(d);}
+function diffDays(a,b){return Math.round((parse(a)-parse(b))/86400000);}
+function today(){return fmt(new Date());}
+var GAPS=[1,3,7,14];
+window.__addDays=addDays;
+function load(){try{var v=JSON.parse(localStorage.getItem(LS));return (v&&v.items)?v:{items:[],seq:1};}catch(e){return {items:[],seq:1};}}
+function save(){try{localStorage.setItem(LS,JSON.stringify(DB));}catch(e){alert('浏览器禁止本地存储，请用“导出”保存。');}}
+var DB=load();
+var TABS=[['today','今日复习'],['add','登记错题'],['all','全部错题'],['stat','错因统计'],['guide','错因速查'],['print','打印空白表']];
+function showTab(k){for(var i=0;i<TABS.length;i++){document.getElementById('s-'+TABS[i][0]).className='sec'+(TABS[i][0]===k?' on':'');}
+ var b=document.getElementById('nav').getElementsByTagName('button');for(var j=0;j<b.length;j++){b[j].className='btn'+(b[j].getAttribute('data-k')===k?' on':'');}
+ if(k==='today')rToday();if(k==='all')rAll();if(k==='stat')rStat();if(k==='add')rAdd();window.scrollTo(0,0);}
+(function(){var h='';for(var i=0;i<TABS.length;i++)h+='<button class="btn" data-k="'+TABS[i][0]+'">'+TABS[i][1]+'</button>';
+ document.getElementById('nav').innerHTML=h;
+ document.getElementById('nav').onclick=function(e){var k=e.target.getAttribute('data-k');if(k)showTab(k);};})();
+function tagById(id){for(var i=0;i<TAGS.length;i++)if(TAGS[i].id===id)return TAGS[i];return null;}
+function tagSpan(id,on){var t=tagById(id);if(!t)return '';return '<span class="tag s c'+t.id.charAt(0)+'">'+esc(id+' '+t.n)+'</span>';}
+function statusOf(it,k){ // k index 0..3
+ if(it.done[k])return 'done';var due=addDays(it.base,GAPS[k]);var diff=diffDays(today(),due);
+ if(diff>=0){return diff>0?'late':'due';}return 'wait';}
+function nextIdx(it){for(var k=0;k<4;k++)if(!it.done[k])return k;return -1;}
+function rToday(){
+ var t=today(),h='<div class="card"><h2>今天是 '+t+'</h2><div class="mut">规则：以“出错/讲评当天”为第0天，在第1、3、7、14天各重做一遍。到期项点“完成”打勾；晚了也补，照常推后面的。</div></div>';
+ var due=[],n=0;
+ for(var i=0;i<DB.items.length;i++){var it=DB.items[i];var k=nextIdx(it);if(k<0)continue;n++;
+  var d=addDays(it.base,GAPS[k]);if(diffDays(t,d)>=0)due.push([it,k,d]);}
+ due.sort(function(a,b){return a[2]<b[2]?-1:1;});
+ if(!DB.items.length)h+='<div class="card">还没有错题。先到“登记错题”录入一道。</div>';
+ else if(!due.length)h+='<div class="card ok">今天没有到期的复习。🎉 复习中的错题共 '+n+' 道。</div>';
+ else{h+='<div class="card due"><h2>今天要复习 '+due.length+' 道</h2></div>';
+  for(var j=0;j<due.length;j++){var it2=due[j][0],k2=due[j][1],late=diffDays(t,due[j][2]);
+   h+='<div class="card due"><b>#'+it2.id+' '+esc(it2.src)+'</b> <span class="mut">｜'+esc(it2.kp)+'</span><div>'+esc(it2.stem)+'</div><div>'+tagsHtml(it2)+'</div>'+
+   (it2.fix?'<div class="mut">正解要点：'+esc(it2.fix)+'</div>':'')+
+   '<div>第 <b>'+GAPS[k2]+'</b> 天复习（应在 '+due[j][2]+(late>0?'，已晚 '+late+' 天':'')+'）：先<b>遮住解答重做</b>，再对答案。</div>'+
+   '<button class="btn pri" data-a="ok" data-id="'+it2.id+'" data-k="'+k2+'">做对了 ✔ 完成第'+GAPS[k2]+'天</button> '+
+   '<button class="btn red" data-a="again" data-id="'+it2.id+'">又错了 ✘ 从今天重新计第0天</button></div>';}}
+ document.getElementById('s-today').innerHTML=h;}
+function tagsHtml(it){var s='';for(var i=0;i<it.tags.length;i++)s+=tagSpan(it.tags[i]);return s||'<span class="mut">未选错因</span>';}
+function find(id){for(var i=0;i<DB.items.length;i++)if(DB.items[i].id===id)return DB.items[i];return null;}
+document.addEventListener('click',function(e){
+ var a=e.target.getAttribute&&e.target.getAttribute('data-a');if(!a)return;var id=+e.target.getAttribute('data-id');var it=find(id);
+ if(a==='ok'){var k=+e.target.getAttribute('data-k');it.done[k]=today();save();rToday();rAll();}
+ if(a==='again'){if(confirm('确认：这次又做错，从今天重新开始 1/3/7/14？')){it.rounds=(it.rounds||1)+1;it.base=today();it.done=[null,null,null,null];save();rToday();}}
+ if(a==='del'){if(confirm('删除这道错题？')){var n=[];for(var i=0;i<DB.items.length;i++)if(DB.items[i].id!==id)n.push(DB.items[i]);DB.items=n;save();rAll();}}
+ if(a==='tog'){var t=e.target.getAttribute('data-t');var c=SEL.indexOf(t);if(c<0)SEL.push(t);else SEL.splice(c,1);e.target.className=e.target.className.replace(' on','')+(c<0?' on':'');}
+});
+var SEL=[];
+function rAdd(){
+ var h='<div class="card"><h2>登记一道错题</h2><label>日期（出错/讲评当天=第0天）</label><input type="date" id="fd" value="'+today()+'">'+
+ '<label>来源</label><input type="text" id="fs" placeholder="例：期中卷 第18题 / 作业本P32 / 题库 CH-14">'+
+ '<label>知识点（章节）</label><select id="fk">';
+ for(var i=0;i<CH.length;i++){h+='<optgroup label="'+esc(CH[i][0])+'">';for(var j=0;j<CH[i][1].length;j++)h+='<option>'+esc(CH[i][1][j])+'</option>';h+='</optgroup>';}
+ h+='</select><label>题目（简写关键条件即可）</label><textarea id="fq"></textarea>'+
+ '<label>错因标签（可多选，先选大类再选具体）</label><div id="ftags">';
+ SEL=[];
+ for(var g=0;g<CATS.length;g++){h+='<div><b>'+esc(CATS[g].n)+'</b> ';for(var t=0;t<TAGS.length;t++)if(TAGS[t].id.charAt(0)===CATS[g].id)h+='<span class="tag c'+CATS[g].id+'" data-a="tog" data-t="'+TAGS[t].id+'">'+esc(TAGS[t].id+' '+TAGS[t].n)+'</span>';h+='</div>';}
+ h+='</div><label>正解要点 / 关键一步（一句话）</label><textarea id="ff"></textarea><p><button class="btn pri" id="fsave">保存并排好 1/3/7/14</button></p><div id="fmsg" class="mut"></div></div>';
+ document.getElementById('s-add').innerHTML=h;
+ document.getElementById('fsave').onclick=function(){
+  var q=document.getElementById('fq').value.replace(/^\s+|\s+$/g,'');var d=document.getElementById('fd').value;
+  if(!q||!d){document.getElementById('fmsg').innerHTML='<b style="color:#c0392b">请填写日期和题目。</b>';return;}
+  DB.items.push({id:DB.seq++,base:d,src:document.getElementById('fs').value,kp:document.getElementById('fk').value,stem:q,tags:SEL.slice(0),fix:document.getElementById('ff').value,done:[null,null,null,null],rounds:1});
+  save();var it=DB.items[DB.items.length-1];
+  document.getElementById('fmsg').innerHTML='已保存。复习日：'+addDays(d,1)+'、'+addDays(d,3)+'、'+addDays(d,7)+'、'+addDays(d,14)+'。';
+  document.getElementById('fq').value='';document.getElementById('ff').value='';SEL=[];
+  var ts=document.getElementById('ftags').getElementsByTagName('span');for(var i=0;i<ts.length;i++)ts[i].className=ts[i].className.replace(' on','');};
+}
+function rAll(){
+ var h='<div class="card"><h2>全部错题（'+DB.items.length+'）</h2><p class="noprint">'+
+ '<button class="btn" id="bExp">导出备份(JSON)</button> <label class="btn" style="display:inline-block;margin:0">导入备份<input type="file" id="bImp" style="display:none" accept=".json"></label> '+
+ '<button class="btn" id="bPm">打印我的错题表</button></p><div class="mut">数据只存在本浏览器里；换设备/清缓存前请先导出备份。</div></div>';
+ if(!DB.items.length)h+='<div class="card">暂无。</div>';
+ for(var i=DB.items.length-1;i>=0;i--){var it=DB.items[i];
+  h+='<div class="card"><b>#'+it.id+' '+esc(it.src)+'</b> <span class="mut">｜'+esc(it.kp)+'｜第0天 '+it.base+(it.rounds>1?'｜第'+it.rounds+'轮':'')+'</span><div>'+esc(it.stem)+'</div><div>'+tagsHtml(it)+'</div>'+(it.fix?'<div class="mut">正解要点：'+esc(it.fix)+'</div>':'');
+  for(var k=0;k<4;k++){var st=statusOf(it,k);var d=addDays(it.base,GAPS[k]);
+   h+='<span class="chk '+(st==='done'?'done':st==='late'?'late':st==='wait'?'wait':'')+'">第'+GAPS[k]+'天 '+d.substr(5)+(st==='done'?' ✔':st==='late'?' 逾期':st==='due'?' 今天':'')+'</span>';}
+  if(nextIdx(it)<0)h+=' <b style="color:#1a7f4b">四次全过 ✔</b>';
+  h+=' <button class="btn red noprint" data-a="del" data-id="'+it.id+'">删除</button></div>';}
+ document.getElementById('s-all').innerHTML=h;
+ var be=document.getElementById('bExp');if(be)be.onclick=function(){var b=new Blob([JSON.stringify(DB)],{type:'application/json'});var a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='math8_errbook_'+today()+'.json';document.body.appendChild(a);a.click();document.body.removeChild(a);};
+ var bi=document.getElementById('bImp');if(bi)bi.onchange=function(){var f=bi.files[0];if(!f)return;var r=new FileReader();r.onload=function(){try{var v=JSON.parse(r.result);if(!v.items)throw 0;if(confirm('导入将替换当前全部数据，继续？')){DB=v;if(!DB.seq)DB.seq=DB.items.length+1;save();rAll();}}catch(x){alert('文件格式不对');}};r.readAsText(f);};
+ var bp=document.getElementById('bPm');if(bp)bp.onclick=function(){printMine();};
+}
+function printMine(){var h='<h3>我的错题与复习打卡表（'+today()+'）</h3><table><tr><th>#</th><th>来源/知识点</th><th>题目</th><th>错因</th><th>第0天</th><th>1天</th><th>3天</th><th>7天</th><th>14天</th></tr>';
+ for(var i=0;i<DB.items.length;i++){var it=DB.items[i];h+='<tr><td>'+it.id+'</td><td>'+esc(it.src)+'<br>'+esc(it.kp)+'</td><td>'+esc(it.stem)+'</td><td>'+it.tags.join(' ')+'</td><td>'+it.base.substr(5)+'</td>';
+  for(var k=0;k<4;k++)h+='<td>'+addDays(it.base,GAPS[k]).substr(5)+'<br>'+(it.done[k]?'✔':'☐')+'</td>';h+='</tr>';}
+ h+='</table>';var m=document.getElementById('mine');m.innerHTML=h;document.body.className=(document.body.className+'').replace(/ ?p[sm]/g,'')+' pm';window.print();
+ setTimeout(function(){document.body.className=document.body.className.replace(/ ?pm/g,'');},500);}
+function rStat(){
+ var cnt={},i,j,total=0,byKp={};
+ for(i=0;i<TAGS.length;i++)cnt[TAGS[i].id]=0;
+ for(i=0;i<DB.items.length;i++){var it=DB.items[i];byKp[it.kp]=(byKp[it.kp]||0)+1;for(j=0;j<it.tags.length;j++){if(cnt[it.tags[j]]!=null){cnt[it.tags[j]]++;total++;}}}
+ var h='<div class="card"><h2>错因分布（标签次数）</h2>';
+ if(!total)h+='<div class="mut">登记带标签的错题后显示。</div>';
+ var mx=1;for(var t in cnt)if(cnt[t]>mx)mx=cnt[t];
+ for(i=0;i<CATS.length;i++){h+='<div><b>'+esc(CATS[i].n)+'</b></div>';for(j=0;j<TAGS.length;j++)if(TAGS[j].id.charAt(0)===CATS[i].id)h+='<div>'+esc(TAGS[j].id+' '+TAGS[j].n)+' <span class="bar" style="width:'+Math.round(cnt[TAGS[j].id]/mx*40)+'%"></span> '+cnt[TAGS[j].id]+'</div>';}
+ h+='</div><div class="card"><h2>知识点分布（错题数）</h2>';var ks=[];for(var k in byKp)ks.push([k,byKp[k]]);ks.sort(function(a,b){return b[1]-a[1];});
+ for(i=0;i<ks.length;i++)h+='<div>'+esc(ks[i][0])+'：'+ks[i][1]+'</div>';if(!ks.length)h+='<div class="mut">暂无。</div>';
+ h+='</div><div class="card mut">用法：每周日看一次。同一标签出现 ≥3 次 → 下周针对该标签专项练；同一知识点 ≥3 道 → 回知识库重学该节。</div>';
+ document.getElementById('s-stat').innerHTML=h;}
+function rGuide(){var h='<div class="card"><h2>四步自诊：这道题错在哪？</h2><ol><li>遮住答案，重读题，圈出条件 → 读错/漏了？<b>A 读不懂题</b></li><li>条件都懂了，能说出用哪个定理/模型吗？说不出 → <b>B 想不到方法</b></li><li>方法对、思路对，结果不对 → <b>C 算错</b></li><li>结果对但被扣分 → <b>D 写不规范</b></li></ol><div class="mut">一道题可有多个错因，最多选 2 个“最主要”的；错因越具体，对策越管用。</div></div>';
+ for(var g=0;g<CATS.length;g++){h+='<div class="card"><h2>'+esc(CATS[g].n)+'</h2><table><tr><th style="width:22%">标签</th><th>典型表现（八上）</th><th>对策</th></tr>';
+  for(var t=0;t<TAGS.length;t++)if(TAGS[t].id.charAt(0)===CATS[g].id)h+='<tr><td><span class="tag s c'+CATS[g].id+'">'+esc(TAGS[t].id)+'</span> '+esc(TAGS[t].n)+'</td><td>'+esc(TAGS[t].e)+'</td><td>'+esc(TAGS[t].f)+'</td></tr>';
+  h+='</table></div>';}
+ h+='<div class="card"><h2>为什么是 1、3、7、14 天？</h2><p>遗忘在刚学完最快，所以第一次复习要早（第1天），之后间隔逐步拉长（3、7、14天）。每次都要“遮住答案重做”，而不是重看答案——主动回忆比重读有效得多。14天后仍错的题，点“又错了”重新计。</p></div>';
+ document.getElementById('s-guide').innerHTML=h;}
+function sheetsHtml(){var h='';
+ h+='<div class="pg"><h3>八上数学 · 错因标签速查卡</h3><p>四步自诊：①重读圈条件（A）②能否说出用哪个定理/模型（B）③思路对结果错（C）④结果对被扣分（D）。一题最多选 2 个主要错因。</p><table><tr><th style="width:14%">标签</th><th>典型表现</th><th style="width:36%">对策</th></tr>';
+ for(var t=0;t<TAGS.length;t++)h+='<tr><td><b>'+TAGS[t].id+'</b> '+esc(TAGS[t].n)+'</td><td>'+esc(TAGS[t].e)+'</td><td>'+esc(TAGS[t].f)+'</td></tr>';
+ h+='</table></div>';
+ for(var p=0;p<2;p++){h+='<div class="pg"><h3>错题登记 · 1/3/7/14 复习打卡表（第'+(p+1)+'页）　姓名：________　起始周：________</h3><p>第0天=出错/讲评当天。每次“遮住答案重做”，做对在格内打 ✔ 并写日期；又错了标 ✘，从当天重新计第0天。</p><table><tr><th style="width:5%">#</th><th style="width:14%">日期/来源</th><th style="width:25%">题目关键条件 / 知识点</th><th style="width:10%">错因</th><th style="width:22%">正解要点</th><th>1天</th><th>3天</th><th>7天</th><th>14天</th></tr>';
+  for(var r=0;r<13;r++)h+='<tr style="height:14mm"><td>'+(p*13+r+1)+'</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>';
+  h+='</table></div>';}
+ h+='<div class="pg"><h3>周错因统计（每周日填）　第____周</h3><p>在对应格子里画“正”字。同一标签≥3次→下周专项练；同一知识点≥3道→回知识库重学。</p><table><tr><th>错因</th><th style="width:20%">本周次数</th><th style="width:20%">累计</th><th>下周对策（一句话）</th></tr>';
+ for(var q=0;q<TAGS.length;q++)h+='<tr style="height:8mm"><td>'+TAGS[q].id+' '+esc(TAGS[q].n)+'</td><td></td><td></td><td></td></tr>';
+ h+='</table></div>';return h;}
+function rPrint(){document.getElementById('s-print').innerHTML='<div class="card"><h2>打印空白表（A4）</h2><p>共 4 页：错因速查卡 ×1、错题登记+打卡表 ×2、周错因统计 ×1。点下方按钮，在打印窗口选“另存为PDF”或直接打印。</p><button class="btn pri" id="bPs">打印 / 存PDF</button></div>';
+ document.getElementById('bPs').onclick=function(){document.body.className=(document.body.className+'').replace(/ ?p[sm]/g,'')+' ps';window.print();setTimeout(function(){document.body.className=document.body.className.replace(/ ?ps/g,'');},500);};}
+document.getElementById('sheets').innerHTML=sheetsHtml();
+rGuide();rPrint();rToday();rAdd();
+(function(){var fs=22;
+ document.getElementById('bA+').onclick=function(){fs=Math.min(40,fs+2);document.documentElement.style.fontSize=fs+'px';};
+ document.getElementById('bA-').onclick=function(){fs=Math.max(14,fs-2);document.documentElement.style.fontSize=fs+'px';};
+ document.getElementById('bDark').onclick=function(){document.body.className=document.body.className.indexOf('dark')>=0?document.body.className.replace(/ ?dark/,''):document.body.className+' dark';};
+ document.getElementById('bFs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement){document.exitFullscreen();}else if(d.requestFullscreen){d.requestFullscreen();}};
+})();
+window.__DB=function(){return DB;};window.__reset=function(){DB={items:[],seq:1};save();rToday();};
+window.__add=function(o){o.id=DB.seq++;o.done=[null,null,null,null];o.rounds=1;DB.items.push(o);save();};
+window.__render=function(){rToday();rAll();rStat();};
+</script></body></html>
